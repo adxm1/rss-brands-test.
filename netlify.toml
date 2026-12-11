@@ -1,0 +1,18 @@
+# Test site only (phenomenal-lebkuchen-65dd74). Never link this repo to the live "redstarseed" project.
+[build]
+  command = "npm run build"
+  publish = "site"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Strict-Transport-Security = "max-age=31536000"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-3Vcs/631Qmh3bFk6io81zNS+MPOMpBMpIxfH1gNSV1M='; style-src 'sha256-dsbbfRD/I0eJQgdhBY2Z8gFeyWu50Q6MTCuzJFhPY9w='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"

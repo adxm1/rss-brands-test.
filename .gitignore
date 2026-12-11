@@ -1,0 +1,3 @@
+node_modules/
+.netlify/
+site/js/account.js

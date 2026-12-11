@@ -1,0 +1,16 @@
+{
+  "name": "rss-brands-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/account.ts --bundle --format=esm --target=es2019 --minify --outfile=site/js/account.js"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.13",
+    "@netlify/identity": "2.0.1"
+  },
+  "devDependencies": {
+    "@netlify/functions": "7.0.0",
+    "esbuild": "0.28.2"
+  }
+}
