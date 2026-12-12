@@ -1,8 +1,10 @@
 // GET /api/account  -> the logged-in user's saved details and orders (with status and tracking)
 // PUT /api/account  -> save details (name, delivery country, delivery address)
-import { getUser, refreshSession, verifyRequestOrigin } from '@netlify/identity'
+// DELETE /api/account -> { password }: delete the account (login, saved details, link to orders).
+//   Orders stay on /admin, marked as from a deleted account, for the shop's records.
+import { AuthError, admin, getUser, login, refreshSession, verifyRequestOrigin } from '@netlify/identity'
 import type { Config } from '@netlify/functions'
-import { clean, createOrder, getOrders, isAdmin, json, store } from '../lib/orders.mts'
+import { clean, createOrder, getOrders, isAdmin, json, store, type Order } from '../lib/orders.mts'
 
 type Legacy = { date: string; order: string; total: string; currency: string; country: string }
 
@@ -45,6 +47,33 @@ export default async (req: Request) => {
     }
     await s.setJSON(`profile/${user.id}`, profile)
     return json({ profile })
+  }
+
+  if (req.method === 'DELETE') {
+    try { verifyRequestOrigin(req) } catch { return json({ error: 'Bad origin' }, 403) }
+    let b: Record<string, unknown>
+    try { b = await req.json() } catch { return json({ error: 'Bad request' }, 400) }
+    const password = typeof b.password === 'string' ? b.password : ''
+    if (!password || !user.email) return json({ error: 'Wrong password' }, 403)
+    // Check the password again, so a phone or laptop left logged in can't delete the account.
+    try {
+      const again = await login(user.email, password)
+      if (again.id !== user.id) return json({ error: 'Wrong password' }, 403)
+    } catch (err) {
+      if (err instanceof AuthError && (err.status === 400 || err.status === 401)) return json({ error: 'Wrong password' }, 403)
+      return json({ error: 'Could not check the password' }, 502)
+    }
+    const { blobs } = await s.list({ prefix: `user/${user.id}/` })
+    for (const m of blobs) {
+      const no = m.key.split('/').pop()
+      const o = (await s.get(`order/${no}`, { type: 'json' })) as Order | null
+      if (o) await s.setJSON(`order/${no}`, { ...o, uid: null, deleted: true })
+      await s.delete(m.key)
+    }
+    await s.delete(`profile/${user.id}`)
+    await s.delete(`orders/${user.id}`) // first-version order list, if it was never moved
+    try { await admin.deleteUser(user.id) } catch { return json({ error: 'Login not deleted' }, 500) }
+    return json({ ok: true })
   }
 
   return json({ error: 'Method not allowed' }, 405)

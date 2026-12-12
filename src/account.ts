@@ -9,7 +9,7 @@ import type { User } from '@netlify/identity'
 type Profile = { name?: string; country?: string; address?: string }
 type Status = 'await' | 'paid' | 'desp' | 'canc'
 type Order = { no: string; date: string; order: string; total: string; currency: string; status: Status; tracking: string }
-type AdminOrder = Order & { uid: string | null; name: string; email: string; address: string; country: string; notes: string; updated: string }
+type AdminOrder = Order & { uid: string | null; name: string; email: string; address: string; country: string; notes: string; updated: string; deleted?: boolean }
 type AccountData = { email: string; profile: Profile; orders: Order[]; admin?: boolean }
 
 const STATUS: Record<Status, string> = { await: 'Awaiting payment', paid: 'Paid', desp: 'Despatched', canc: 'Cancelled' }
@@ -186,6 +186,29 @@ async function accountPage(main: HTMLElement) {
       finally { busy(detailsForm, false) }
     })
 
+    // Delete account: link opens a box that asks for the password again
+    const delOpen = $<HTMLButtonElement>('[data-del-open]', main)!
+    const delForm = $<HTMLFormElement>('form[data-delete]', main)!
+    const delClose = () => { delForm.reset(); status(delForm, ''); delForm.hidden = true; delOpen.hidden = false }
+    delOpen.addEventListener('click', () => { delOpen.hidden = true; delForm.hidden = false; (delForm.elements.namedItem('password') as HTMLInputElement).focus() })
+    $('[data-del-cancel]', main)!.addEventListener('click', () => { delClose(); delOpen.focus() })
+    delForm.addEventListener('submit', async e => {
+      e.preventDefault(); busy(delForm, true); status(delForm, '')
+      try {
+        const r = await fetch('/api/account', { method: 'DELETE', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password: String(new FormData(delForm).get('password')) }) })
+        if (r.status === 403) { status(delForm, 'Password not recognised.'); return }
+        if (!r.ok) throw new Error(String(r.status))
+        try { await logout() } catch { /* the login no longer exists */ }
+        try { localStorage.removeItem('gotrue.user') } catch { /* private mode */ }
+        document.cookie = 'nf_jwt=; Max-Age=0; path=/; secure; samesite=lax'
+        document.cookie = 'nf_refresh=; Max-Age=0; path=/; secure; samesite=lax'
+        delClose()
+        show('out', 'Your account has been deleted.')
+      } catch { status(delForm, 'That didn’t work. Check your connection and try again.') }
+      finally { busy(delForm, false) }
+    })
+
     $('[data-logout]', main)?.addEventListener('click', async e => {
       e.preventDefault()
       try { await logout() } catch { /* cookies are cleared anyway */ }
@@ -274,7 +297,8 @@ async function adminPage(main: HTMLElement) {
     const box = el('div', 'adm-o')
     const head = el('div', 'adm-h')
     head.append(el('b', '', o.no), el('span', 'dim', day(o.date)), badge(o.status))
-    if (!o.uid) head.append(el('span', 'dim', 'No account'))
+    if (o.deleted) head.append(el('span', 'dim', 'Account deleted'))
+    else if (!o.uid) head.append(el('span', 'dim', 'No account'))
     head.append(el('span', 'tot', o.total))
     const info = el('div', 'adm-c')
     const row = (label: string, value: string, wide = false) => {

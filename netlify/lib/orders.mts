@@ -22,6 +22,7 @@ export type Order = {
   name: string; email: string; address: string; country: string; notes: string
   order: string; total: string; currency: 'GBP' | 'EUR'
   status: Status; tracking: string; updated: string
+  deleted?: boolean // the customer deleted their account; the order is kept for the shop's records
 }
 
 export const NO_RE = /^RS-\d{6}-\d{4}$/
