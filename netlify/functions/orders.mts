@@ -36,12 +36,13 @@ export default async (req: Request) => {
   // "Order request received" email. The basket doesn't wait for this reply, so sending before responding costs the customer nothing
   // and the outcome lands in the function log.
   let emailed = false
+  let debug = '' // TEMPORARY while setting up email on the test site: the mail server's reply, so it can be read without the function log
   try {
     await sendMail(rec.email, customerMail('received', rec, new URL(req.url).origin))
     emailed = true
     console.log(`order email ${rec.no} sent`)
-  } catch (err) { console.error(`order email ${rec.no} not sent: ${mailError(err)}`) }
-  return json({ ok: true, no: rec.no, emailed }, 201)
+  } catch (err) { debug = mailError(err).slice(0, 300); console.error(`order email ${rec.no} not sent: ${debug}`) }
+  return json({ ok: true, no: rec.no, emailed, ...(debug ? { debug } : {}) }, 201)
 }
 
 // At most 5 order requests a minute from one address, so the form can't be used to send lots of emails
