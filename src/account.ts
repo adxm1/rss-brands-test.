@@ -1,5 +1,5 @@
 // Red Star Seed Supply: user accounts (Netlify Identity) on /account and the basket.
-// Built by esbuild into site/js/account.js (see package.json). Loaded only on account.html and basket.html.
+// Built by esbuild into site/js/account.js (see package.json). Loaded on account.html, basket.html and admin.html.
 import {
   getUser, login, signup, logout, handleAuthCallback,
   requestPasswordRecovery, updateUser, AuthError,
@@ -7,8 +7,27 @@ import {
 import type { User } from '@netlify/identity'
 
 type Profile = { name?: string; country?: string; address?: string }
-type Order = { id: string; date: string; order: string; total: string; currency: string; country: string }
-type AccountData = { email: string; profile: Profile; orders: Order[] }
+type Status = 'await' | 'paid' | 'desp' | 'canc'
+type Order = { no: string; date: string; order: string; total: string; currency: string; status: Status; tracking: string }
+type AdminOrder = Order & { uid: string | null; name: string; email: string; address: string; country: string; notes: string; updated: string }
+type AccountData = { email: string; profile: Profile; orders: Order[]; admin?: boolean }
+
+const STATUS: Record<Status, string> = { await: 'Awaiting payment', paid: 'Paid', desp: 'Despatched', canc: 'Cancelled' }
+const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/London' })
+const lines = (order: string) => order.split(/\r?\n/).map(l => l.trim()).filter(Boolean)
+const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls = '', text = '') => {
+  const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e
+}
+const badge = (s: Status) => el('span', 'st st-' + s, STATUS[s] || s)
+// Royal Mail numbers (two letters, nine digits, two letters) link to Royal Mail tracking; anything else is plain text.
+function trackingCell(t: string): Node {
+  if (!t) return document.createTextNode('–')
+  if (!/^[A-Z]{2}\d{9}[A-Z]{2}$/i.test(t)) return document.createTextNode(t)
+  const a = el('a', 'tr', t)
+  a.href = 'https://www.royalmail.com/track-your-item#/tracking-results/' + encodeURIComponent(t.toUpperCase())
+  a.target = '_blank'; a.rel = 'noopener'
+  return a
+}
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T | null
 
@@ -57,8 +76,9 @@ async function accountPage(main: HTMLElement) {
   const fillIn = async (user: User, text = '') => {
     show('in')
     $('[data-acc-pre]', main)!.textContent = text ? text + ' ' : ''
-    $('[data-email]', main)!.textContent = user.email
-    const list = $<HTMLUListElement>('[data-orders]', main)!
+    $('[data-email]', main)!.textContent = user.email ?? ''
+    const table = $<HTMLTableElement>('[data-orders]', main)!
+    const tbody = table.tBodies[0]
     const none = $('[data-no-orders]', main)!
     try {
       const data = await loadAccount()
@@ -67,18 +87,26 @@ async function accountPage(main: HTMLElement) {
       ;(f.elements.namedItem('address') as HTMLTextAreaElement).value = data.profile.address || ''
       const sel = f.elements.namedItem('country') as HTMLSelectElement
       if (data.profile.country) sel.value = data.profile.country
-      list.textContent = ''
+      $('[data-admin]', main)!.hidden = !data.admin
+      tbody.textContent = ''
       none.hidden = data.orders.length > 0
+      table.hidden = data.orders.length === 0
       for (const o of data.orders) {
-        const li = document.createElement('li')
-        const d = document.createElement('span'); d.className = 'od'
-        d.textContent = new Date(o.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
-        const t = document.createElement('span'); t.textContent = o.total
-        const items = document.createElement('span'); items.className = 'oi'
-        // the order text is one line per item, then postage and total; show the item lines
-        items.textContent = o.order.split('\n').filter(l => !/^(Postage|Total) /.test(l)).join(' · ')
-        li.append(d, t, items)
-        list.append(li)
+        const tr = el('tr')
+        const tdTrack = el('td'); tdTrack.dataset.l = 'Tracking:'; tdTrack.append(trackingCell(o.tracking))
+        const tdStatus = el('td'); tdStatus.append(badge(o.status))
+        const btn = el('button', 'vw', 'View'); btn.type = 'button'
+        const tdView = el('td'); tdView.append(btn)
+        tr.append(el('td', 'on', o.no), el('td', '', day(o.date)), tdTrack, tdStatus, tdView)
+        const det = el('tr', 'det'); det.hidden = true
+        const dtd = el('td', '', lines(o.order).join(' · ')); dtd.colSpan = 5; det.append(dtd)
+        btn.setAttribute('aria-expanded', 'false')
+        btn.addEventListener('click', () => {
+          const open = Boolean(det.hidden)
+          det.hidden = !open; tr.classList.toggle('open', open)
+          btn.textContent = open ? 'Hide' : 'View'; btn.setAttribute('aria-expanded', String(open))
+        })
+        tbody.append(tr, det)
       }
     } catch {
       msg.textContent = 'Your details didn’t load. Refresh the page to try again.'
@@ -168,6 +196,18 @@ async function accountPage(main: HTMLElement) {
 
 /* ---------------- Basket ---------------- */
 async function basketPage(form: HTMLFormElement) {
+  // The site script fires this after the order request has been sent by Netlify Forms.
+  // Save it for /admin (and the customer's account if logged in). keepalive: the page may move on.
+  form.addEventListener('rss:sent', (e: Event) => {
+    const p = new URLSearchParams((e as CustomEvent<string>).detail)
+    const f = (k: string) => p.get(k) || ''
+    fetch('/api/orders', {
+      method: 'POST', credentials: 'same-origin', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ order: f('order'), total: f('subtotal'), currency: f('currency'), country: f('country'),
+        name: f('name'), email: f('email'), address: f('address'), notes: f('notes'), 'bot-field': f('bot-field') }),
+    }).catch(() => { /* the order itself was sent by Netlify Forms */ })
+  })
+
   const user = await getUser()
   markIcon(!!user)
   if (!user) return
@@ -188,16 +228,99 @@ async function basketPage(form: HTMLFormElement) {
     }
   } catch { /* basket still works without saved details */ }
   if (note) { note.textContent = `Logged in as ${user.email}. Your saved details are filled in, and this request will appear in your account.`; note.hidden = false }
+}
 
-  // The site script fires this after the order request has been sent successfully.
-  form.addEventListener('rss:sent', (e: Event) => {
-    const p = new URLSearchParams((e as CustomEvent<string>).detail)
-    api('/api/orders', { method: 'POST', body: JSON.stringify({ order: p.get('order'), total: p.get('subtotal'), currency: p.get('currency'), country: p.get('country') }) })
-      .catch(() => { /* the order itself was sent; only the account copy failed */ })
-  })
+/* ---------------- Admin: every order, change status and tracking ---------------- */
+async function adminPage(main: HTMLElement) {
+  const msg = $('[data-acc-msg]', main)!
+  const loading = $('[data-loading]', main)!
+  const wrap = $('[data-adm]', main)!
+  const stop = (text: string, link = false) => {
+    loading.hidden = true; msg.textContent = text
+    if (link) { msg.append(' '); const a = el('a', '', 'Log in'); a.href = '/account'; msg.append(a) }
+  }
+  const user = await getUser()
+  markIcon(!!user)
+  if (!user) return stop('Log in with the shop account to see orders.', true)
+
+  let orders: AdminOrder[]
+  try {
+    const r = await fetch('/api/admin/orders', { credentials: 'same-origin' })
+    if (r.status === 403) return stop('This page is only for the shop owner.')
+    if (r.status === 401) return stop('Log in with the shop account to see orders.', true)
+    if (!r.ok) throw new Error(String(r.status))
+    orders = ((await r.json()) as { orders: AdminOrder[] }).orders
+  } catch { return stop('Orders didn’t load. Refresh the page to try again.') }
+
+  loading.hidden = true; wrap.hidden = false
+  const filters = $('[data-filters]', main)!
+  const list = $('[data-list]', main)!
+  const none = $('[data-none]', main)!
+  let current: Status | 'all' = 'all'
+  const tabs: [Status | 'all', string][] = [['await', STATUS.await], ['paid', STATUS.paid], ['desp', STATUS.desp], ['canc', STATUS.canc], ['all', 'All']]
+
+  const drawFilters = () => {
+    filters.textContent = ''
+    for (const [k, label] of tabs) {
+      const n = k === 'all' ? orders.length : orders.filter(o => o.status === k).length
+      const b = el('button', '', `${label} (${n})`); b.type = 'button'
+      b.setAttribute('aria-pressed', String(k === current))
+      b.addEventListener('click', () => { current = k; drawFilters(); drawList() })
+      filters.append(b)
+    }
+  }
+
+  const card = (o: AdminOrder) => {
+    const box = el('div', 'adm-o')
+    const head = el('div', 'adm-h')
+    head.append(el('b', '', o.no), el('span', 'dim', day(o.date)), badge(o.status))
+    if (!o.uid) head.append(el('span', 'dim', 'No account'))
+    head.append(el('span', 'tot', o.total))
+    const info = el('div', 'adm-c')
+    const row = (label: string, value: string, wide = false) => {
+      const d = el('div', wide ? 'w' : ''); d.append(label + ': ', el('span', '', value)); info.append(d)
+    }
+    row('Customer', [o.name, o.email].filter(Boolean).join(', '))
+    row('Deliver to', [o.address.replace(/\s*\n\s*/g, ', '), o.country].filter(Boolean).join(', '))
+    row('Items', lines(o.order).filter(l => !/^Total /.test(l)).join(' · '), true)
+    if (o.notes) row('Notes', o.notes, true)
+
+    const form = el('form', 'adm-row')
+    const sel = el('select'); sel.setAttribute('aria-label', 'Status')
+    for (const k of Object.keys(STATUS) as Status[]) { const op = el('option', '', STATUS[k]); op.value = k; op.selected = k === o.status; sel.append(op) }
+    const inp = el('input'); inp.placeholder = 'Tracking no.'; inp.value = o.tracking; inp.maxLength = 60; inp.setAttribute('aria-label', 'Tracking number')
+    inp.autocomplete = 'off'
+    const save = el('button', 'go', 'Save'); save.type = 'submit'
+    form.append(sel, inp, save)
+    const ok = el('p', 'adm-ok'); ok.setAttribute('role', 'status')
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); save.disabled = true; ok.textContent = ''
+      try {
+        const r = await api<{ order: AdminOrder }>('/api/admin/orders', { method: 'PUT', body: JSON.stringify({ no: o.no, status: sel.value, tracking: inp.value }) })
+        Object.assign(o, r.order)
+        const t = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })
+        head.querySelector('.st')!.replaceWith(badge(o.status))
+        drawFilters()
+        ok.textContent = `Saved ${t}.`
+      } catch { ok.textContent = 'That didn’t save. Refresh the page and try again.' }
+      finally { save.disabled = false }
+    })
+    box.append(head, info, form, ok)
+    return box
+  }
+
+  const drawList = () => {
+    list.textContent = ''
+    const shown = current === 'all' ? orders : orders.filter(o => o.status === current)
+    none.hidden = shown.length > 0
+    for (const o of shown) list.append(card(o))
+  }
+  drawFilters(); drawList()
 }
 
 const main = $('main[data-account]')
 if (main) accountPage(main)
 const order = $<HTMLFormElement>('form[name="order"]')
 if (order) basketPage(order)
+const adm = $('main[data-admin]')
+if (adm) adminPage(adm)

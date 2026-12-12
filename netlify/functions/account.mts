@@ -1,29 +1,37 @@
-// GET /api/account  -> the logged-in user's saved details and order requests
+// GET /api/account  -> the logged-in user's saved details and orders (with status and tracking)
 // PUT /api/account  -> save details (name, delivery country, delivery address)
 import { getUser, refreshSession, verifyRequestOrigin } from '@netlify/identity'
-import { getStore } from '@netlify/blobs'
 import type { Config } from '@netlify/functions'
+import { clean, createOrder, getOrders, isAdmin, json, store } from '../lib/orders.mts'
 
-const json = (body: unknown, status = 200) =>
-  Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
-
-// Keep line breaks and tabs, drop other control characters, trim, cap the length.
-const clean = (v: unknown, max: number) =>
-  typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max) : ''
+type Legacy = { date: string; order: string; total: string; currency: string; country: string }
 
 export default async (req: Request) => {
   try { await refreshSession() } catch { /* fall through: getUser decides */ }
   const user = await getUser()
   if (!user) return json({ error: 'Not logged in' }, 401)
-
-  const store = getStore({ name: 'accounts', consistency: 'strong' })
+  const s = store()
 
   if (req.method === 'GET') {
-    const [profile, orders] = await Promise.all([
-      store.get(`profile/${user.id}`, { type: 'json' }),
-      store.get(`orders/${user.id}`, { type: 'json' }),
-    ])
-    return json({ email: user.email, profile: profile ?? {}, orders: orders ?? [] })
+    const profile = ((await s.get(`profile/${user.id}`, { type: 'json' })) ?? {}) as { name?: string; address?: string }
+
+    // One-off: move order requests saved by the first version (orders/<uid>) into numbered orders.
+    const legacy = (await s.get(`orders/${user.id}`, { type: 'json' })) as Legacy[] | null
+    if (legacy) {
+      await s.delete(`orders/${user.id}`)
+      for (const o of legacy.slice().reverse()) {
+        await createOrder({
+          date: o.date, uid: user.id, name: profile.name || '', email: user.email || '', address: profile.address || '',
+          country: o.country || '', notes: '', order: o.order, total: o.total, currency: o.currency === 'EUR' ? 'EUR' : 'GBP',
+        })
+      }
+    }
+
+    const { blobs } = await s.list({ prefix: `user/${user.id}/` })
+    const orders = (await getOrders(blobs.map(b => 'order/' + b.key.split('/').pop()))).map(o => ({
+      no: o.no, date: o.date, order: o.order, total: o.total, currency: o.currency, status: o.status, tracking: o.tracking,
+    }))
+    return json({ email: user.email, profile, orders, admin: isAdmin(user.email) })
   }
 
   if (req.method === 'PUT') {
@@ -35,7 +43,7 @@ export default async (req: Request) => {
       country: clean(b.country, 60),
       address: clean(b.address, 600),
     }
-    await store.setJSON(`profile/${user.id}`, profile)
+    await s.setJSON(`profile/${user.id}`, profile)
     return json({ profile })
   }
 
