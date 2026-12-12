@@ -33,25 +33,25 @@ export function customerMail(kind: Kind, o: Order, site: string): Mail {
 
   const copy = {
     received: {
-      subject: `Order request ${o.no} received`,
-      title: 'Order request received',
-      lines: [`Thanks for your order request. Your order number is <b>${esc(o.no)}</b>.`,
+      subject: `Order ${o.no} received`,
+      title: 'Order received',
+      lines: [`Thanks for your order. Your order number is <b>${esc(o.no)}</b>.`,
         'We’ll email you to arrange payment and confirm your order.'],
     },
     paid: {
-      subject: `Payment received for order ${o.no}`,
-      title: 'Payment received',
-      lines: [`We’ve received your payment for order <b>${esc(o.no)}</b>. We’ll email you again when it’s on its way.`],
+      subject: `Order ${o.no} paid`,
+      title: 'Paid',
+      lines: [`We’ve received your payment for order <b>${esc(o.no)}</b>. We’ll email you again when it’s despatched.`],
     },
     desp: {
-      subject: `Your order ${o.no} is on its way`,
-      title: 'On its way',
-      lines: [`Your order <b>${esc(o.no)}</b> has been posted.`,
+      subject: `Order ${o.no} despatched`,
+      title: 'Despatched',
+      lines: [`Your order <b>${esc(o.no)}</b> has been despatched.`,
         t ? (tu ? `Royal Mail tracking number: <a href="${tu}" style="color:${C.redText}">${esc(t)}</a>` : `Tracking: ${esc(t)}`) : ''].filter(Boolean),
     },
     canc: {
       subject: `Order ${o.no} cancelled`,
-      title: 'Order cancelled',
+      title: 'Cancelled',
       lines: [`Your order <b>${esc(o.no)}</b> has been cancelled.`,
         'If you didn’t expect this, or you’ve already paid, just reply to this email.'],
     },
@@ -66,7 +66,7 @@ export function customerMail(kind: Kind, o: Order, site: string): Mail {
 <body style="margin:0;padding:0;background:${C.bg}">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.bg}"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:${C.card};border:1px solid ${C.line}">
-<tr><td style="padding:18px 24px;border-bottom:3px solid ${C.red};font:bold 22px ${FONT};letter-spacing:1px"><span style="color:${C.redText}">RED STAR</span> <span style="color:${C.text}">SEED SUPPLY</span> <span style="color:${C.red}">&#9733;</span></td></tr>
+<tr><td style="padding:20px 24px;border-bottom:3px solid ${C.red};font:bold 18px ${FONT};color:${C.text}"><a href="${site}/" style="color:${C.text};text-decoration:none"><img src="${site}/images/email-logo.png" width="300" height="32" alt="Red Star Seed Supply" style="display:block;border:0;width:300px;max-width:100%;height:auto"></a></td></tr>
 <tr><td style="padding:24px;color:${C.text};font:15px/1.6 ${FONT}">
 <h1 style="margin:0 0 16px;font:bold 18px ${FONT};color:${C.redText};text-transform:uppercase;letter-spacing:.5px">${copy.title}</h1>
 ${p(esc(hi))}${copy.lines.map(p).join('')}

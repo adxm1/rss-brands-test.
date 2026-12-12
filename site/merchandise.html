@@ -67,8 +67,8 @@ label{display:block;font-size:13px;color:var(--dim);margin:10px 0 4px}
 input,select,textarea{width:100%;font:15px var(--body);background:transparent;color:var(--text);border:1px solid #7a716a;border-radius:0;padding:8px 10px;-webkit-appearance:none;appearance:none}
 input:focus,select:focus,textarea:focus{border-color:var(--text);outline:none}
 option{background-color:#141110;color:var(--text)}
-.go{font:700 14px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:#fff;background:var(--red);border:0;border-radius:0;padding:10px 16px;cursor:pointer;margin-top:14px;-webkit-appearance:none}
-.go:hover{background:#A50D26}
+.go{font:700 13px/1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--text);background:transparent;border:1px solid var(--red);border-radius:0;padding:10px 16px;cursor:pointer;margin-top:14px;-webkit-appearance:none}
+.go:hover{background:var(--red);color:#fff}
 .go--line{background:transparent;border:1px solid var(--text)}
 .go--line:hover{background:var(--text);color:var(--bg)}
 .status{font-size:13px;min-height:1em;margin-top:8px}
@@ -210,7 +210,7 @@ footer .nl{flex-basis:100%;max-width:300px;margin:0 0 6px}
 .buy .go{background:transparent;border:1px solid var(--red);color:var(--text);font-size:13px;padding:14px 18px}
 .buy .go:hover{background:var(--red);color:#fff}
 .buy .go:disabled,.buy .go:disabled:hover{background:transparent;border-color:#4a413c;color:var(--dim)}
-/* the other main buttons match: age gate Yes, Send order request, contact Send */
+/* the other main buttons match: age gate Yes, Send order, contact Send */
 .gate .go,form[name="order"] .go,form[name="contact"] .go{background:transparent;border:1px solid var(--red);color:var(--text);font-size:13px;padding:14px 18px}
 .gate .go:hover,form[name="order"] .go:hover,form[name="contact"] .go:hover{background:var(--red);color:#fff}
 .gate .go--line{font-size:13px;padding:14px 18px}
@@ -236,10 +236,10 @@ main>h1.vh+.rowhead{margin-top:0}
 .rowhead h2{margin:0;font-size:20px}
 .arrows{position:absolute;right:0;bottom:10px;display:flex;gap:8px}
 .arrows[hidden]{display:none}
-.arr{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;padding:0;border:0;background:var(--red);color:#fff;cursor:pointer}
+.arr{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;padding:0;border:1px solid var(--red);background:transparent;color:var(--text);cursor:pointer}
 .arr svg{width:14px;height:14px}
-@media(hover:hover){.arr:hover{background:var(--red-text)}}
-.arr[aria-disabled="true"]{opacity:.35;cursor:default;background:var(--red)}
+@media(hover:hover){.arr:hover{background:var(--red);color:#fff}}
+.arr[aria-disabled="true"]{opacity:.35;cursor:default;background:transparent;color:var(--text)}
 .packs.row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px) / 5);gap:12px;margin-top:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .packs.row::-webkit-scrollbar{display:none}
 .packs.row>*{scroll-snap-align:start}
@@ -301,7 +301,7 @@ header .acct+.bag{margin-left:22px}
 
 
 
-.acc-r{display:flex;align-items:center;gap:16px}.acc-r a{color:var(--red-text);font-size:13px}.st{display:inline-block;font-size:12px;line-height:1;padding:4px 7px;border:1px solid;white-space:nowrap}.st-await{color:var(--gold);border-color:var(--gold)}.st-paid{color:var(--orange);border-color:var(--orange)}.st-desp{color:var(--text);border-color:#7a716a}.st-canc{color:var(--dim);border-color:var(--line)}.otab{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}.otab[hidden]{display:none}.otab th{text-align:left;font:700 12px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--dim);padding:0 10px 10px 0;border-bottom:1px solid var(--line)}.otab td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}.otab td:last-child,.otab th:last-child{text-align:right;padding-right:0}.otab .on{font-weight:700}.otab a.tr{color:var(--text)}.otab .vw{background:none;border:0;padding:0;color:var(--red-text);text-decoration:underline;cursor:pointer;font:inherit}.otab tr.det td{color:var(--dim);font-size:13px;padding-top:0;text-align:left}.otab tr.open td{border-bottom:0}.acc-sec{margin-top:44px}.acc-del{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}.acc-del .lnk{background:none;border:0;padding:0;color:var(--dim);font:13px var(--body);text-decoration:underline;cursor:pointer}.acc-del .lnk:hover{color:var(--red-text)}.acc-cf{border:1px solid var(--red);padding:14px 16px;font-size:14px;max-width:560px}.acc-cf p{margin:0 0 10px}.acc-cf input{max-width:336px}.acc-cf .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.acc-cf .go{margin:0}.acc-cf .no{background:transparent;border:1px solid #7a716a;color:var(--text);font:13px var(--body);padding:0 14px;cursor:pointer;-webkit-appearance:none}.acc-cf .no:hover{border-color:var(--text)}.adm-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;font-size:13px}.adm-f button{background:transparent;border:1px solid #7a716a;padding:6px 10px;color:var(--text);font:inherit;cursor:pointer;-webkit-appearance:none}.adm-f button[aria-pressed="true"]{border-color:var(--red);background:var(--red);color:#fff}.adm-o{border-top:1px solid var(--line);padding:16px 0}.adm-o:last-child{border-bottom:1px solid var(--line)}.adm-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:14px}.adm-h b{font-size:15px}.adm-h .tot{margin-left:auto;font-weight:700}.adm-c{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:13px;color:var(--dim);margin:8px 0 12px}.adm-c span{color:var(--text)}.adm-c .w{grid-column:1/-1}.adm-row{display:flex;gap:10px;align-items:center}.adm-row select{width:190px;flex:none;font-size:14px;padding:8px 30px 8px 10px}.adm-row input{font-size:14px;padding:8px 10px}.adm-row .go{margin:0;flex:none;padding:10px 16px}.adm-row .del{margin-left:auto;background:none;border:0;padding:0;color:var(--dim);font:13px var(--body);text-decoration:underline;cursor:pointer;flex:none}.adm-row .del:hover{color:var(--red-text)}.adm-cf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border:1px solid var(--red);font-size:13px}.adm-cf span{flex:1 1 100%}.adm-cf .go{margin:0;padding:8px 12px}.adm-cf .no{background:transparent;border:1px solid #7a716a;color:var(--text);font:13px var(--body);padding:7px 12px;cursor:pointer;-webkit-appearance:none}.adm-cf .no:hover{border-color:var(--text)}.adm-ok{font-size:13px;color:var(--dim);margin-top:6px;min-height:1em}.check[hidden]{display:none}.adm-o .check{margin-top:10px}
+.acc-r{display:flex;align-items:center;gap:16px}.acc-r a{color:var(--red-text);font-size:13px}.st{display:inline-block;font-size:12px;line-height:1;padding:4px 7px;border:1px solid;white-space:nowrap}.st-await{color:var(--gold);border-color:var(--gold)}.st-paid{color:var(--orange);border-color:var(--orange)}.st-desp{color:var(--text);border-color:#7a716a}.st-canc{color:var(--dim);border-color:var(--line)}.otab{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}.otab[hidden]{display:none}.otab th{text-align:left;font:700 12px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--dim);padding:0 10px 10px 0;border-bottom:1px solid var(--line)}.otab td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}.otab td:last-child,.otab th:last-child{text-align:right;padding-right:0}.otab .on{font-weight:700}.otab a.tr{color:var(--text)}.otab .vw{background:none;border:0;padding:0;color:var(--red-text);text-decoration:underline;cursor:pointer;font:inherit}.otab tr.det td{color:var(--dim);font-size:13px;padding-top:0;text-align:left}.otab tr.open td{border-bottom:0}.acc-sec{margin-top:44px}.acc-del{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}.acc-del .lnk{background:none;border:0;padding:0;color:var(--dim);font:13px var(--body);text-decoration:underline;cursor:pointer}.acc-del .lnk:hover{color:var(--red-text)}.acc-cf{border:1px solid var(--red);padding:14px 16px;font-size:14px;max-width:560px}.acc-cf p{margin:0 0 10px}.acc-cf input{max-width:336px}.acc-cf .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.acc-cf .go{margin:0}.acc-cf .no{background:transparent;border:1px solid #7a716a;color:var(--text);font:13px var(--body);padding:0 14px;cursor:pointer;-webkit-appearance:none}.acc-cf .no:hover{border-color:var(--text)}.adm-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;font-size:13px}.adm-f button{background:transparent;border:1px solid #7a716a;padding:6px 10px;color:var(--text);font:inherit;cursor:pointer;-webkit-appearance:none}.adm-f button[aria-pressed="true"]{border-color:var(--red);color:var(--red-text)}.adm-o{border-top:1px solid var(--line);padding:16px 0}.adm-o:last-child{border-bottom:1px solid var(--line)}.adm-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:14px}.adm-h b{font-size:15px}.adm-h .tot{margin-left:auto;font-weight:700}.adm-c{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;font-size:13px;color:var(--dim);margin:8px 0 12px}.adm-c span{color:var(--text)}.adm-c .w{grid-column:1/-1}.adm-row{display:flex;gap:10px;align-items:center}.adm-row select{width:190px;flex:none;font-size:14px;padding:8px 30px 8px 10px}.adm-row input{font-size:14px;padding:8px 10px}.adm-row .go{margin:0;flex:none;padding:10px 16px}.adm-row .del{margin-left:auto;background:none;border:0;padding:0;color:var(--dim);font:13px var(--body);text-decoration:underline;cursor:pointer;flex:none}.adm-row .del:hover{color:var(--red-text)}.adm-cf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border:1px solid var(--red);font-size:13px}.adm-cf span{flex:1 1 100%}.adm-cf .go{margin:0;padding:8px 12px}.adm-cf .no{background:transparent;border:1px solid #7a716a;color:var(--text);font:13px var(--body);padding:7px 12px;cursor:pointer;-webkit-appearance:none}.adm-cf .no:hover{border-color:var(--text)}.adm-ok{font-size:13px;color:var(--dim);margin-top:6px;min-height:1em}.check[hidden]{display:none}.adm-o .check{margin-top:10px}
 @media(max-width:600px){.otab thead{display:none}.otab,.otab tbody,.otab tr,.otab td{display:block;width:auto}.otab tr{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}.otab tr.open{border-bottom:0;padding-bottom:4px}.otab td{padding:0;border:0!important;text-align:left!important}.otab td[data-l]::before{content:attr(data-l) " ";color:var(--dim)}.otab td:nth-child(2),.otab td:nth-child(4){justify-self:end}.otab td:nth-child(5){grid-column:1/-1}.otab tr.det{display:block;padding:0 0 12px}.adm-c{grid-template-columns:1fr}.adm-row{flex-wrap:wrap}.adm-row select{width:100%}.adm-row .del{margin-left:0}.adm-row input{flex:1 1 0;min-width:0}.acc-bar{flex-wrap:wrap}.acc-two{grid-template-columns:1fr}.acc-two section+section{margin-top:40px}}
 
 /* merchandise grid: square tiles like the home rows, 5 per row; 4 under 1024 px, 3 under 600 px, 2 under 480 px */
@@ -310,7 +310,7 @@ header .acct+.bag{margin-left:22px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<aside class="promo" aria-label="Postage">Free postage on all seed orders</aside>
+<aside class="promo" aria-label="Postage">Free postage on all orders</aside>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" tabindex="-1">
   <div class="page">
     <header class="gate-head" role="none"><span class="name"><img src="images/logo.svg" alt="Red Star Seed Supply" width="380" height="41"></span></header>
@@ -338,7 +338,7 @@ header .acct+.bag{margin-left:22px}
   <a class="acct" href="/account" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.6 20.6c.7-4.1 3.5-6.4 7.4-6.4s6.7 2.3 7.4 6.4" stroke-linecap="round"/></svg></a><a class="bag" href="/basket" aria-label="Basket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5h15l-1.3 12H5.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 8.5V7a3.2 3.2 0 0 1 6.4 0v1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="bag-n" data-count hidden></span></a>
 </header>
 <main id="main">
-<h1 class="vh">Merchandise</h1>
+<h1>Merchandise</h1>
 <h2 class="vh">Products</h2>
 <div class="packs grid">
 <a href="/pocket-tee"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/tee-pocket.jpg" srcset="images/sm/tee-pocket-480.jpg 480w, images/sm/tee-pocket-800.jpg 800w, images/sm/tee-pocket-960.jpg 960w, images/tee-pocket.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Ivy green pocket tee with a light grey woven patch of the round Red Star Seed Supply star badge sewn on the pocket" loading="lazy"></div><h3 class="cap"><span>Pocket Tee Ivy</span><b>£40 / €48</b></h3></a>
@@ -492,7 +492,7 @@ header .acct+.bag{margin-left:22px}
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); });
   }
 
-  /* ---------- Basket (order requests by email; card checkout can replace the send step later) ---------- */
+  /* ---------- Basket (orders by email; card checkout can replace the send step later) ---------- */
   var CAT = {
     'oldtimers-smile-f2': { name: 'Smile F2', gbp: 40, eur: 48, page: 'smile-f2' },
     'sos': { name: 'S.O.S', gbp: 40, eur: 48, page: 'sos' },
@@ -636,8 +636,8 @@ header .acct+.bag{margin-left:22px}
   var order = document.querySelector('form[name="order"]');
   var emptyEl = document.querySelector('[data-empty]');
   function money(n, c) { return (c === 'GBP' ? '£' : '€') + n; }
-  /* postage: free on orders over £39 / €47, otherwise a flat rate at cost (UK £4, EU €15) */
-  function postage(sub, c) { return c === 'GBP' ? (sub > 39 ? 0 : 4) : (sub > 47 ? 0 : 15); }
+  /* postage: free on all orders */
+  function postage() { return 0; }
   function renderBasket() {
     if (!order) return;
     var b = load(), country = order.elements.country.value;

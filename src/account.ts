@@ -219,7 +219,7 @@ async function accountPage(main: HTMLElement) {
 
 /* ---------------- Basket ---------------- */
 async function basketPage(form: HTMLFormElement) {
-  // The site script fires this after the order request has been sent by Netlify Forms.
+  // The site script fires this after the order has been sent by Netlify Forms.
   // Save it for /admin (and the customer's account if logged in). keepalive: the page may move on.
   form.addEventListener('rss:sent', (e: Event) => {
     const p = new URLSearchParams((e as CustomEvent<string>).detail)
@@ -250,7 +250,7 @@ async function basketPage(form: HTMLFormElement) {
       sel.dispatchEvent(new Event('change')) // re-price the basket for that country
     }
   } catch { /* basket still works without saved details */ }
-  if (note) { note.textContent = `Logged in as ${user.email}. Your saved details are filled in, and this request will appear in your account.`; note.hidden = false }
+  if (note) { note.textContent = `Logged in as ${user.email}. Your saved details are filled in, and this order will appear in your order history.`; note.hidden = false }
 }
 
 /* ---------------- Admin: every order, change status and tracking ---------------- */
@@ -310,8 +310,8 @@ async function adminPage(main: HTMLElement) {
     if (o.notes) row('Notes', o.notes, true)
 
     // "Email the customer" tick box: shown when the status is changed to paid / despatched / cancelled
-    const MAIL_LABEL: Partial<Record<Status, string>> = { paid: '“payment received”', desp: '“on its way”', canc: '“cancelled”' }
-    const MAIL_DONE: Partial<Record<Status, string>> = { paid: '“Payment received”', desp: '“On its way”', canc: '“Cancelled”' }
+    const MAIL_LABEL: Partial<Record<Status, string>> = { paid: '“paid”', desp: '“despatched”', canc: '“cancelled”' }
+    const MAIL_DONE: Partial<Record<Status, string>> = { paid: '“Paid”', desp: '“Despatched”', canc: '“Cancelled”' }
     const mail = el('label', 'check'); mail.hidden = true
     const cb = el('input'); cb.type = 'checkbox'; cb.checked = true
     const mailText = el('span'); mail.append(cb, mailText)
