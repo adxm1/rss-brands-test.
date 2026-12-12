@@ -425,7 +425,8 @@ header .acct+.bag{margin-left:22px}
 
   /* ---------- Forms (Netlify Forms) ---------- */
   var live = /(^|\.)redstarseedsupply\.com$|netlify\.app$/.test(location.hostname);
-  document.querySelectorAll('form[data-netlify]').forEach(function (form) {
+  /* select by data-success: Netlify strips data-netlify from the deployed HTML once form detection is on */
+  document.querySelectorAll('form[data-success]').forEach(function (form) {
     var status = form.querySelector('.status');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
