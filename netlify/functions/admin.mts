@@ -1,5 +1,6 @@
 // GET /api/admin/orders -> every order, newest first (shop owner only)
 // PUT /api/admin/orders -> { no, status, tracking }: update one order
+// DELETE /api/admin/orders -> { no }: delete one order for good (also leaves the customer's order history)
 // Shop owner = a logged-in user whose email is in the RSS_ADMIN_EMAILS environment variable (comma-separated).
 import { getUser, refreshSession, verifyRequestOrigin } from '@netlify/identity'
 import type { Config } from '@netlify/functions'
@@ -29,6 +30,18 @@ export default async (req: Request) => {
     const next: Order = { ...rec, status, tracking: clean(b.tracking, 60), updated: new Date().toISOString() }
     await s.setJSON(`order/${no}`, next)
     return json({ order: next })
+  }
+
+  if (req.method === 'DELETE') {
+    try { verifyRequestOrigin(req) } catch { return json({ error: 'Bad origin' }, 403) }
+    let b: Record<string, unknown>
+    try { b = await req.json() } catch { return json({ error: 'Bad request' }, 400) }
+    const no = typeof b.no === 'string' && NO_RE.test(b.no) ? b.no : ''
+    if (!no) return json({ error: 'Bad request' }, 400)
+    const rec = (await s.get(`order/${no}`, { type: 'json' })) as Order | null
+    if (rec?.uid) await s.delete(`user/${rec.uid}/${no}`)
+    await s.delete(`order/${no}`)
+    return json({ ok: true })
   }
 
   return json({ error: 'Method not allowed' }, 405)

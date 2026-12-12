@@ -315,8 +315,33 @@ async function adminPage(main: HTMLElement) {
     const inp = el('input'); inp.placeholder = 'Tracking no.'; inp.value = o.tracking; inp.maxLength = 60; inp.setAttribute('aria-label', 'Tracking number')
     inp.autocomplete = 'off'
     const save = el('button', 'go', 'Save'); save.type = 'submit'
-    form.append(sel, inp, save)
+    const del = el('button', 'del', 'Delete'); del.type = 'button'
+    form.append(sel, inp, save, del)
     const ok = el('p', 'adm-ok'); ok.setAttribute('role', 'status')
+
+    // Delete: asks first in a box under the row
+    del.addEventListener('click', () => {
+      if (box.querySelector('.adm-cf')) return
+      const cf = el('div', 'adm-cf')
+      const yes = el('button', 'go', 'Yes, delete'); yes.type = 'button'
+      const no = el('button', 'no', 'Keep it'); no.type = 'button'
+      cf.append(el('span', '', `Delete ${o.no} for good? It also goes from the customer’s order history.`), yes, no)
+      form.after(cf); no.focus()
+      no.addEventListener('click', () => { cf.remove(); del.focus() })
+      yes.addEventListener('click', async () => {
+        yes.disabled = true; no.disabled = true
+        try {
+          await api('/api/admin/orders', { method: 'DELETE', body: JSON.stringify({ no: o.no }) })
+          orders.splice(orders.indexOf(o), 1)
+          box.remove()
+          msg.textContent = `Deleted ${o.no}.`
+          drawFilters()
+          none.hidden = list.children.length > 0
+        } catch {
+          cf.remove(); ok.textContent = 'That didn’t delete. Refresh the page and try again.'
+        }
+      })
+    })
     form.addEventListener('submit', async e => {
       e.preventDefault(); save.disabled = true; ok.textContent = ''
       try {
