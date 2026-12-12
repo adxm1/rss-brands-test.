@@ -291,7 +291,7 @@ header .acct svg{width:26px;height:26px}
 header .acct+.bag{margin-left:22px}
 @media(max-width:600px){header .acct{padding:10px;margin:-10px 0 -10px auto}header .acct+.bag{margin-left:4px}}
 .acc-msg:empty{display:none}
-.acc-msg{margin:0 0 20px;font-size:14px;color:var(--text)}
+.acc-msg,.acc-bar{border:1px solid var(--red);padding:12px 16px;margin:0 0 28px;font-size:14px;color:var(--text)}.acc-bar{display:flex;align-items:center;justify-content:space-between;gap:16px}.acc-bar .out{flex:none;background:transparent;border:1px solid #7a716a;color:var(--text);font:400 13px/1 var(--body);padding:8px 12px;cursor:pointer;-webkit-appearance:none}.acc-bar .out:hover{border-color:var(--text)}.acc-two[hidden]{display:none}header .acct.in{color:var(--red-text)}header .acct.in svg{fill:currentColor}
 .acc-two{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
 .acc-two h2,[data-view] > h2:first-child{margin-top:0}
 .acc-two .go,.acc-one .go{width:100%}
@@ -302,7 +302,7 @@ header .acct+.bag{margin-left:22px}
 .orders .od{font-weight:700}
 .orders .oi{grid-column:1/-1;color:var(--dim);font-size:13px}
 .signed a{color:var(--red-text)}
-@media(max-width:600px){.acc-two{grid-template-columns:1fr}.acc-two section+section{margin-top:40px}}
+@media(max-width:600px){.acc-bar{flex-wrap:wrap}.acc-two{grid-template-columns:1fr}.acc-two section+section{margin-top:40px}}
 </style>
 </head>
 <body>
@@ -395,6 +395,11 @@ header .acct+.bag{margin-left:22px}
   if (/(?:^#|&)(?:confirmation|recovery|invite|email_change)_token=/.test(location.hash) && !/^\/account(\.html)?$/.test(location.pathname)) {
     location.replace('/account' + location.hash);
     return;
+  }
+
+  /* ---------- Account icon: solid red while logged in (the account script keeps the session under gotrue.user) ---------- */
+  if (store.get('gotrue.user')) {
+    document.querySelectorAll('header .acct').forEach(function (a) { a.classList.add('in'); a.setAttribute('aria-label', 'Account (logged in)'); });
   }
 
   /* ---------- Age gate ---------- */

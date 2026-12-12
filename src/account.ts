@@ -12,6 +12,11 @@ type AccountData = { email: string; profile: Profile; orders: Order[] }
 
 const $ = <T extends Element = HTMLElement>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T | null
 
+// Header account icon: solid red while logged in (the site script sets it on page load; this keeps it right after log in/out).
+function markIcon(on: boolean) {
+  document.querySelectorAll('header .acct').forEach(a => { a.classList.toggle('in', on); a.setAttribute('aria-label', on ? 'Account (logged in)' : 'Account') })
+}
+
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const r = await fetch(path, { credentials: 'same-origin', ...init, headers: { 'Content-Type': 'application/json', ...(init?.headers || {}) } })
   if (!r.ok) throw new Error(String(r.status))
@@ -39,14 +44,19 @@ function busy(form: HTMLFormElement, on: boolean) {
 async function accountPage(main: HTMLElement) {
   const msg = $('[data-acc-msg]', main)!
   const views = Array.from(main.querySelectorAll<HTMLElement>('[data-view]'))
+  const h1 = $('h1', main)
   const show = (name: string, text = '') => {
     views.forEach(v => { v.hidden = v.dataset.view !== name })
     msg.textContent = text
+    if (h1) h1.textContent = name === 'in' ? 'Your account' : 'Account'
+    if (name === 'in' || name === 'out') markIcon(name === 'in')
   }
   const status = (form: HTMLFormElement, text: string) => { const s = $('.status', form); if (s) s.textContent = text }
 
+  // text (e.g. "Password saved.") goes at the start of the logged-in strip
   const fillIn = async (user: User, text = '') => {
-    show('in', text)
+    show('in')
+    $('[data-acc-pre]', main)!.textContent = text ? text + ' ' : ''
     $('[data-email]', main)!.textContent = user.email
     const list = $<HTMLUListElement>('[data-orders]', main)!
     const none = $('[data-no-orders]', main)!
@@ -79,7 +89,7 @@ async function accountPage(main: HTMLElement) {
   try {
     const result = await handleAuthCallback()
     if (result?.type === 'recovery') { show('reset'); history.replaceState(null, '', '/account'); }
-    else if (result?.type === 'confirmation' && result.user) { history.replaceState(null, '', '/account'); await fillIn(result.user, 'Email confirmed. You’re logged in.') }
+    else if (result?.type === 'confirmation' && result.user) { history.replaceState(null, '', '/account'); await fillIn(result.user, 'Email confirmed.') }
     else if (result) history.replaceState(null, '', '/account')
     if (result?.type === 'recovery' || result?.type === 'confirmation') { wire(); return }
   } catch {
@@ -159,6 +169,7 @@ async function accountPage(main: HTMLElement) {
 /* ---------------- Basket ---------------- */
 async function basketPage(form: HTMLFormElement) {
   const user = await getUser()
+  markIcon(!!user)
   if (!user) return
   const note = $('[data-acc-note]')
   const set = (name: string, value: string | undefined) => {
