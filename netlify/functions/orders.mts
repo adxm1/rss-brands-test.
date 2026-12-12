@@ -1,10 +1,12 @@
 // POST /api/orders -> save an order request (guests and account holders) so it appears on /admin,
 // and in the customer's account when they are logged in. Netlify Forms still emails the shop as before.
 import { getUser, refreshSession, verifyRequestOrigin } from '@netlify/identity'
-import type { Config } from '@netlify/functions'
+import type { Config, Context } from '@netlify/functions'
 import { clean, createOrder, json } from '../lib/orders.mts'
+import { customerMail } from '../lib/email.mts'
+import { sendMail } from '../lib/mailer.mts'
 
-export default async (req: Request) => {
+export default async (req: Request, context: Context) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405)
   try { verifyRequestOrigin(req) } catch { return json({ error: 'Bad origin' }, 403) }
 
@@ -31,7 +33,11 @@ export default async (req: Request) => {
     total: clean(b.total, 30),
     currency: b.currency === 'EUR' ? 'EUR' : 'GBP',
   })
+  // "Order request received" email; sent after the response so the customer isn't kept waiting
+  context.waitUntil(sendMail(rec.email, customerMail('received', rec, new URL(req.url).origin))
+    .catch(err => console.error(`order email ${rec.no} not sent:`, err instanceof Error ? err.message : err)))
   return json({ ok: true, no: rec.no }, 201)
 }
 
-export const config: Config = { path: '/api/orders' }
+// At most 5 order requests a minute from one address, so the form can't be used to send lots of emails
+export const config: Config = { path: '/api/orders', rateLimit: { windowLimit: 5, windowSize: 60, aggregateBy: ['ip', 'domain'] } }

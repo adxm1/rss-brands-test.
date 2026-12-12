@@ -309,6 +309,13 @@ async function adminPage(main: HTMLElement) {
     row('Items', lines(o.order).filter(l => !/^Total /.test(l)).join(' · '), true)
     if (o.notes) row('Notes', o.notes, true)
 
+    // "Email the customer" tick box: shown when the status is changed to paid / despatched / cancelled
+    const MAIL_LABEL: Partial<Record<Status, string>> = { paid: '“payment received”', desp: '“on its way”', canc: '“cancelled”' }
+    const MAIL_DONE: Partial<Record<Status, string>> = { paid: '“Payment received”', desp: '“On its way”', canc: '“Cancelled”' }
+    const mail = el('label', 'check'); mail.hidden = true
+    const cb = el('input'); cb.type = 'checkbox'; cb.checked = true
+    const mailText = el('span'); mail.append(cb, mailText)
+
     const form = el('form', 'adm-row')
     const sel = el('select'); sel.setAttribute('aria-label', 'Status')
     for (const k of Object.keys(STATUS) as Status[]) { const op = el('option', '', STATUS[k]); op.value = k; op.selected = k === o.status; sel.append(op) }
@@ -318,6 +325,13 @@ async function adminPage(main: HTMLElement) {
     const del = el('button', 'del', 'Delete'); del.type = 'button'
     form.append(sel, inp, save, del)
     const ok = el('p', 'adm-ok'); ok.setAttribute('role', 'status')
+    const syncMail = () => {
+      const s = sel.value as Status
+      const label = s !== o.status ? MAIL_LABEL[s] : undefined
+      mail.hidden = !label
+      if (label) mailText.textContent = `Email the customer the ${label} email`
+    }
+    sel.addEventListener('change', () => { cb.checked = true; syncMail() })
 
     // Delete: asks first in a box under the row
     del.addEventListener('click', () => {
@@ -345,16 +359,19 @@ async function adminPage(main: HTMLElement) {
     form.addEventListener('submit', async e => {
       e.preventDefault(); save.disabled = true; ok.textContent = ''
       try {
-        const r = await api<{ order: AdminOrder }>('/api/admin/orders', { method: 'PUT', body: JSON.stringify({ no: o.no, status: sel.value, tracking: inp.value }) })
+        const notify = !mail.hidden && cb.checked
+        const r = await api<{ order: AdminOrder; emailed?: boolean; emailError?: string }>('/api/admin/orders', { method: 'PUT', body: JSON.stringify({ no: o.no, status: sel.value, tracking: inp.value, notify }) })
         Object.assign(o, r.order)
         const t = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })
         head.querySelector('.st')!.replaceWith(badge(o.status))
         drawFilters()
-        ok.textContent = `Saved ${t}.`
+        const sent = r.emailed ? ` ${MAIL_DONE[o.status]} email sent to ${o.email}.` : r.emailError ? ' The email didn’t send. Check the email settings, or email the customer yourself.' : ''
+        ok.textContent = `Saved ${t}.${sent}`
+        syncMail()
       } catch { ok.textContent = 'That didn’t save. Refresh the page and try again.' }
       finally { save.disabled = false }
     })
-    box.append(head, info, form, ok)
+    box.append(head, info, form, mail, ok)
     return box
   }
 

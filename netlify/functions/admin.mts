@@ -1,10 +1,12 @@
 // GET /api/admin/orders -> every order, newest first (shop owner only)
-// PUT /api/admin/orders -> { no, status, tracking }: update one order
+// PUT /api/admin/orders -> { no, status, tracking, notify }: update one order; notify emails the customer (paid / despatched / cancelled)
 // DELETE /api/admin/orders -> { no }: delete one order for good (also leaves the customer's order history)
 // Shop owner = a logged-in user whose email is in the RSS_ADMIN_EMAILS environment variable (comma-separated).
 import { getUser, refreshSession, verifyRequestOrigin } from '@netlify/identity'
 import type { Config } from '@netlify/functions'
 import { NO_RE, STATUSES, clean, getOrders, isAdmin, json, store, type Order, type Status } from '../lib/orders.mts'
+import { customerMail } from '../lib/email.mts'
+import { sendMail } from '../lib/mailer.mts'
 
 export default async (req: Request) => {
   try { await refreshSession() } catch { /* fall through */ }
@@ -29,7 +31,12 @@ export default async (req: Request) => {
     if (!rec) return json({ error: 'Not found' }, 404)
     const next: Order = { ...rec, status, tracking: clean(b.tracking, 60), updated: new Date().toISOString() }
     await s.setJSON(`order/${no}`, next)
-    return json({ order: next })
+    let emailed = false, emailError = ''
+    if (b.notify === true && (status === 'paid' || status === 'desp' || status === 'canc')) {
+      try { await sendMail(next.email, customerMail(status, next, new URL(req.url).origin)); emailed = true }
+      catch (err) { emailError = 'not sent'; console.error(`status email ${no} not sent:`, err instanceof Error ? err.message : err) }
+    }
+    return json({ order: next, emailed, emailError })
   }
 
   if (req.method === 'DELETE') {
