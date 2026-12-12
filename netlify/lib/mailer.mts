@@ -5,6 +5,13 @@ import type { Mail } from './email.mts'
 
 const FROM = 'hello@redstarseedsupply.com'
 
+// Error text for the function log: nodemailer adds the SMTP code and the server's reply. Never includes the password.
+export function mailError(err: unknown): string {
+  if (!(err instanceof Error)) return String(err)
+  const e = err as Error & { code?: string; responseCode?: number; response?: string; command?: string }
+  return [e.message, e.code, e.responseCode, e.command, e.response].filter(Boolean).join(' | ')
+}
+
 export async function sendMail(to: string, mail: Mail) {
   const user = Netlify.env.get('SMTP_USER')
   const pass = Netlify.env.get('SMTP_PASS')

@@ -6,7 +6,7 @@ import { getUser, refreshSession, verifyRequestOrigin } from '@netlify/identity'
 import type { Config } from '@netlify/functions'
 import { NO_RE, STATUSES, clean, getOrders, isAdmin, json, store, type Order, type Status } from '../lib/orders.mts'
 import { customerMail } from '../lib/email.mts'
-import { sendMail } from '../lib/mailer.mts'
+import { mailError, sendMail } from '../lib/mailer.mts'
 
 export default async (req: Request) => {
   try { await refreshSession() } catch { /* fall through */ }
@@ -33,8 +33,8 @@ export default async (req: Request) => {
     await s.setJSON(`order/${no}`, next)
     let emailed = false, emailError = ''
     if (b.notify === true && (status === 'paid' || status === 'desp' || status === 'canc')) {
-      try { await sendMail(next.email, customerMail(status, next, new URL(req.url).origin)); emailed = true }
-      catch (err) { emailError = 'not sent'; console.error(`status email ${no} not sent:`, err instanceof Error ? err.message : err) }
+      try { await sendMail(next.email, customerMail(status, next, new URL(req.url).origin)); emailed = true; console.log(`status email ${no} (${status}) sent`) }
+      catch (err) { emailError = 'not sent'; console.error(`status email ${no} not sent: ${mailError(err)}`) }
     }
     return json({ order: next, emailed, emailError })
   }
