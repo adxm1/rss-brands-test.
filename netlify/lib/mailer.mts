@@ -15,7 +15,7 @@ export function mailError(err: unknown): string {
 export async function sendMail(to: string, mail: Mail) {
   const user = Netlify.env.get('SMTP_USER')
   const pass = Netlify.env.get('SMTP_PASS')
-  if (!user || !pass) throw new Error('Email is not set up (SMTP_USER / SMTP_PASS missing)')
+  if (!user || !pass) throw new Error(`Email is not set up: ${[!user && 'SMTP_USER', !pass && 'SMTP_PASS'].filter(Boolean).join(' and ')} missing`)
   const transport = nodemailer.createTransport({
     host: 'smtp.mail.me.com', port: 587, secure: false, requireTLS: true, auth: { user, pass },
     connectionTimeout: 10_000, greetingTimeout: 10_000, socketTimeout: 20_000,
