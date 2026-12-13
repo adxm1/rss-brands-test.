@@ -313,13 +313,13 @@ header .acct+.bag{margin-left:22px}
 /* Bebas Neue for short labels: postage banner, headings, About card titles, buttons. Body text, tile captions, prices, forms and footer are in IBM Plex Mono. */
 .promo{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-size:15px;letter-spacing:.12em;padding-top:2px}h1,h2,.pname{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;letter-spacing:.06em}main h1,main h2,.rowhead h2,.pdp h1,.gate h2{font-size:26px}.acard h3{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:22px;letter-spacing:.06em}.go{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:17px;letter-spacing:.08em;padding-top:11px}.buy .go,.nlrow .go,.gate .go,.gate .go--line,form[name="order"] .go,form[name="contact"] .go{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-size:17px;letter-spacing:.08em}
 
-/* banner: two offers take turns, sliding up every 4 seconds (pauses on hover); for people who ask for less motion they swap without moving */
-.promo{position:relative;overflow:hidden}.promo span{position:absolute;left:12px;right:12px;text-align:center;animation:promo 8s linear infinite}.promo span:first-child{animation-delay:-.4s}.promo span+span{animation-delay:-4.4s}.promo:hover span{animation-play-state:paused}@keyframes promo{0%{transform:translateY(100%);opacity:0}5%,50%{transform:none;opacity:1}55%,100%{transform:translateY(-100%);opacity:0}}@media(prefers-reduced-motion:reduce){.promo span{animation-name:promo-swap;animation-timing-function:step-end}}@keyframes promo-swap{0%{opacity:1;transform:none}50%,100%{opacity:0;transform:none}}
+/* banner: three lines take turns, sliding up every 4 seconds (pauses on hover); for people who ask for less motion they swap without moving */
+.promo{position:relative;overflow:hidden}.promo span{position:absolute;left:12px;right:12px;text-align:center;animation:promo 12s linear infinite}.promo span:nth-child(1){animation-delay:-.4s}.promo span:nth-child(2){animation-delay:-8.4s}.promo span:nth-child(3){animation-delay:-4.4s}.promo:hover span{animation-play-state:paused}@keyframes promo{0%{transform:translateY(100%);opacity:0}3.333%,33.333%{transform:none;opacity:1}36.667%,100%{transform:translateY(-100%);opacity:0}}@media(prefers-reduced-motion:reduce){.promo span{animation-name:promo-swap;animation-timing-function:step-end}}@keyframes promo-swap{0%{opacity:1;transform:none}33.333%,100%{opacity:0;transform:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<aside class="promo" aria-label="Offers"><span>Free postage on all orders</span><span>Free seeds with every order</span></aside>
+<aside class="promo" aria-label="Offers"><span>Only the finest quality</span><span>Free postage on all orders</span><span>Free seeds with every order</span></aside>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" tabindex="-1">
   <div class="page">
     <header class="gate-head" role="none"><span class="name"><img src="images/logo.svg" alt="Red Star Seed Supply" width="380" height="41"></span></header>
