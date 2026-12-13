@@ -46,7 +46,7 @@ h3{font-size:15px;font-weight:400;margin:0}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:48px}
 header nav{display:flex;gap:16px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;flex-wrap:wrap;align-items:center}
 header nav a{color:var(--text);text-decoration:none}
-header nav a:hover{text-decoration:underline}
+header nav a:hover{text-decoration:none}
 header nav a:hover{color:var(--red-text)}
 /* packs: photo if images/<slug>.jpg exists, star tile otherwise */
 .ph{position:relative;aspect-ratio:3/4;background:#222;display:grid;place-items:center;overflow:hidden}
@@ -85,7 +85,7 @@ footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);font-si
 footer nav{display:flex;gap:14px;text-transform:uppercase;letter-spacing:.06em}
 footer a{color:var(--dim)}
 footer nav a{text-decoration:none}
-footer nav a:hover{text-decoration:underline;color:var(--red-text)}
+footer nav a:hover{color:var(--red-text)}
 /* gate */
 .gate{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:10;background:#3a2624;overflow-y:auto}
 .gate[hidden]{display:none}
@@ -219,7 +219,7 @@ footer .nl{flex-basis:100%;max-width:300px;margin:0 0 6px}
 /* free postage banner */
 .promo{height:32px;display:flex;align-items:center;justify-content:center;padding:0 12px;background:rgba(20,17,16,.6);border-bottom:1px solid var(--line);color:var(--text);font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-align:center;white-space:nowrap;overflow:hidden}
 /* home sections, breeder grid: square tiles, 3 x 3 on every screen */
-.h2link{color:inherit;text-decoration:none}.h2link:hover{text-decoration:underline}
+.h2link{color:inherit;text-decoration:none}.h2link:hover{color:var(--red-text)}
 .sect{margin-top:48px}
 .packs.brands .ph{aspect-ratio:1}
 /* test site: 960 px column (same as the live site); breeder tiles shorter (3:2) on desktop */

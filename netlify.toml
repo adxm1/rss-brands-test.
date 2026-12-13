@@ -15,4 +15,4 @@
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
     Strict-Transport-Security = "max-age=31536000"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-XhTQKQBPieY9BOlLwaVrn5mhF4AbuiE73uPTKcoognE='; style-src 'sha256-JsrLH1S+hgcs+JsQgvcM2qhh7NGkMjbWBlphlRDXjLI='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-XhTQKQBPieY9BOlLwaVrn5mhF4AbuiE73uPTKcoognE='; style-src 'sha256-KVIh/AuRepXICYpSQDdajZH3U4PFEVx6PmW/Ws6D7as='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
