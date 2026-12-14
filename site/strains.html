@@ -253,7 +253,7 @@ main>h1.vh+.rowhead{margin-top:0}
 @media(hover:hover){.packs.row a:hover .cap span{color:var(--red-text)}}
 @media(max-width:1023px){.packs.row{grid-auto-columns:calc((100% - 36px) / 4)}}
 @media(max-width:600px){.packs.row{grid-auto-columns:calc((100% - 24px) / 3)}.packs.row>*{display:block;padding:0;border:0;width:auto;margin:0}.rowhead{margin-top:44px;padding:0 0 12px}.arrows{position:static;justify-content:center;gap:16px;margin-top:12px}.arr{width:40px;height:40px}}
-@media(max-width:480px){.packs.row{grid-auto-columns:100%}.packs.row .cap{font-size:15px}.packs.row .ph{width:80%;margin:0 auto}}
+@media(max-width:480px){.packs.row{grid-auto-columns:calc((100% - 12px) / 2)}.packs.row .cap{font-size:14px}}
 
 /* home: about cards, 3 in a row (1 column on phones) */
 .acards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -356,82 +356,22 @@ header .acct+.bag{margin-left:22px}
 <nav class="crumb" aria-label="Breadcrumb"><a href="/brands">Brands</a> / <span aria-current="page">All strains</span></nav>
 <h1>All strains</h1>
 <h2 class="vh">Strains</h2>
-<div class="packs">
-<a href="/brand-x-strain-one"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-one.jpg" alt="Strain One pack, Brand X" loading="lazy"></div>
-  <div class="info"><h3>Strain One</h3></div>
-  <p>Brand X</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-x-strain-two"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-two.jpg" alt="Strain Two pack, Brand X" loading="lazy"></div>
-  <div class="info"><h3>Strain Two</h3></div>
-  <p>Brand X</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-x-strain-three"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-three.jpg" alt="Strain Three pack, Brand X" loading="lazy"></div>
-  <div class="info"><h3>Strain Three</h3></div>
-  <p>Brand X</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-x-strain-four"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-four.jpg" alt="Strain Four pack, Brand X" loading="lazy"></div>
-  <div class="info"><h3>Strain Four</h3></div>
-  <p>Brand X</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-x-strain-five"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-five.jpg" alt="Strain Five pack, Brand X" loading="lazy"></div>
-  <div class="info"><h3>Strain Five</h3></div>
-  <p>Brand X</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-y-strain-one"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-one.jpg" alt="Strain One pack, Brand Y" loading="lazy"></div>
-  <div class="info"><h3>Strain One</h3></div>
-  <p>Brand Y</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-y-strain-two"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-two.jpg" alt="Strain Two pack, Brand Y" loading="lazy"></div>
-  <div class="info"><h3>Strain Two</h3></div>
-  <p>Brand Y</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-y-strain-three"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-three.jpg" alt="Strain Three pack, Brand Y" loading="lazy"></div>
-  <div class="info"><h3>Strain Three</h3></div>
-  <p>Brand Y</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-y-strain-four"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-four.jpg" alt="Strain Four pack, Brand Y" loading="lazy"></div>
-  <div class="info"><h3>Strain Four</h3></div>
-  <p>Brand Y</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-y-strain-five"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-five.jpg" alt="Strain Five pack, Brand Y" loading="lazy"></div>
-  <div class="info"><h3>Strain Five</h3></div>
-  <p>Brand Y</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-y-strain-six"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-six.jpg" alt="Strain Six pack, Brand Y" loading="lazy"></div>
-  <div class="info"><h3>Strain Six</h3></div>
-  <p>Brand Y</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/brand-y-strain-seven"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-seven.jpg" alt="Strain Seven pack, Brand Y" loading="lazy"></div>
-  <div class="info"><h3>Strain Seven</h3></div>
-  <p>Brand Y</p>
-  <p>Parent A x Parent B</p>
-  <p>£40 / €48</p></a>
-<a href="/smile-f2"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/smile-f2.jpg" srcset="images/sm/smile-f2-480.jpg 480w, images/sm/smile-f2-800.jpg 800w, images/sm/smile-f2-960.jpg 960w, images/smile-f2.jpg 1200w" sizes="(max-width:600px) calc(80vw - 32px), 304px" alt="Smile F2 pack" loading="lazy"></div>
-  <div class="info"><h3>Smile F2</h3></div>
-  <p>Red Star</p>
-  <p>Smile x Smile</p>
-  <p>£40 / €48</p></a>
-<a href="/sos"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/sos.jpg" srcset="images/sm/sos-480.jpg 480w, images/sm/sos-800.jpg 800w, images/sm/sos-960.jpg 960w, images/sos.jpg 1200w" sizes="(max-width:600px) calc(80vw - 32px), 304px" alt="S.O.S pack" loading="lazy"></div>
-  <div class="info"><h3>S.O.S</h3></div>
-  <p>Red Star</p>
-  <p>Orange Sunshine x Smile</p>
-  <p>£40 / €48</p></a>
-<a href="/sunshine-bx1"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/sunshine-bx1.jpg" srcset="images/sm/sunshine-bx1-480.jpg 480w, images/sm/sunshine-bx1-800.jpg 800w, images/sm/sunshine-bx1-960.jpg 960w, images/sunshine-bx1.jpg 1200w" sizes="(max-width:600px) calc(80vw - 32px), 304px" alt="Sunshine BX1 pack" loading="lazy"></div>
-  <div class="info"><h3>Sunshine BX1</h3></div>
-  <p>Red Star</p>
-  <p>Orange Sunshine x S.O.S</p>
-  <p>£40 / €48</p></a>
+<div class="packs grid">
+<a href="/brand-x-strain-one"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-one.jpg" srcset="images/sm/brand-x-strain-one-480.jpg 480w, images/sm/brand-x-strain-one-800.jpg 800w, images/sm/brand-x-strain-one-960.jpg 960w, images/brand-x-strain-one.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain One pack, Brand X" loading="lazy"></div><h3 class="cap"><span>Brand X Strain One</span><b>£40 / €48</b></h3></a>
+<a href="/brand-x-strain-two"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-two.jpg" srcset="images/sm/brand-x-strain-two-480.jpg 480w, images/sm/brand-x-strain-two-800.jpg 800w, images/sm/brand-x-strain-two-960.jpg 960w, images/brand-x-strain-two.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Two pack, Brand X" loading="lazy"></div><h3 class="cap"><span>Brand X Strain Two</span><b>£40 / €48</b></h3></a>
+<a href="/brand-x-strain-three"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-three.jpg" srcset="images/sm/brand-x-strain-three-480.jpg 480w, images/sm/brand-x-strain-three-800.jpg 800w, images/sm/brand-x-strain-three-960.jpg 960w, images/brand-x-strain-three.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Three pack, Brand X" loading="lazy"></div><h3 class="cap"><span>Brand X Strain Three</span><b>£40 / €48</b></h3></a>
+<a href="/brand-x-strain-four"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-four.jpg" srcset="images/sm/brand-x-strain-four-480.jpg 480w, images/sm/brand-x-strain-four-800.jpg 800w, images/sm/brand-x-strain-four-960.jpg 960w, images/brand-x-strain-four.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Four pack, Brand X" loading="lazy"></div><h3 class="cap"><span>Brand X Strain Four</span><b>£40 / €48</b></h3></a>
+<a href="/brand-x-strain-five"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-five.jpg" srcset="images/sm/brand-x-strain-five-480.jpg 480w, images/sm/brand-x-strain-five-800.jpg 800w, images/sm/brand-x-strain-five-960.jpg 960w, images/brand-x-strain-five.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Five pack, Brand X" loading="lazy"></div><h3 class="cap"><span>Brand X Strain Five</span><b>£40 / €48</b></h3></a>
+<a href="/brand-y-strain-one"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-one.jpg" srcset="images/sm/brand-y-strain-one-480.jpg 480w, images/sm/brand-y-strain-one-800.jpg 800w, images/sm/brand-y-strain-one-960.jpg 960w, images/brand-y-strain-one.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain One pack, Brand Y" loading="lazy"></div><h3 class="cap"><span>Brand Y Strain One</span><b>£40 / €48</b></h3></a>
+<a href="/brand-y-strain-two"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-two.jpg" srcset="images/sm/brand-y-strain-two-480.jpg 480w, images/sm/brand-y-strain-two-800.jpg 800w, images/sm/brand-y-strain-two-960.jpg 960w, images/brand-y-strain-two.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Two pack, Brand Y" loading="lazy"></div><h3 class="cap"><span>Brand Y Strain Two</span><b>£40 / €48</b></h3></a>
+<a href="/brand-y-strain-three"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-three.jpg" srcset="images/sm/brand-y-strain-three-480.jpg 480w, images/sm/brand-y-strain-three-800.jpg 800w, images/sm/brand-y-strain-three-960.jpg 960w, images/brand-y-strain-three.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Three pack, Brand Y" loading="lazy"></div><h3 class="cap"><span>Brand Y Strain Three</span><b>£40 / €48</b></h3></a>
+<a href="/brand-y-strain-four"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-four.jpg" srcset="images/sm/brand-y-strain-four-480.jpg 480w, images/sm/brand-y-strain-four-800.jpg 800w, images/sm/brand-y-strain-four-960.jpg 960w, images/brand-y-strain-four.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Four pack, Brand Y" loading="lazy"></div><h3 class="cap"><span>Brand Y Strain Four</span><b>£40 / €48</b></h3></a>
+<a href="/brand-y-strain-five"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-five.jpg" srcset="images/sm/brand-y-strain-five-480.jpg 480w, images/sm/brand-y-strain-five-800.jpg 800w, images/sm/brand-y-strain-five-960.jpg 960w, images/brand-y-strain-five.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Five pack, Brand Y" loading="lazy"></div><h3 class="cap"><span>Brand Y Strain Five</span><b>£40 / €48</b></h3></a>
+<a href="/brand-y-strain-six"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-six.jpg" srcset="images/sm/brand-y-strain-six-480.jpg 480w, images/sm/brand-y-strain-six-800.jpg 800w, images/sm/brand-y-strain-six-960.jpg 960w, images/brand-y-strain-six.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Six pack, Brand Y" loading="lazy"></div><h3 class="cap"><span>Brand Y Strain Six</span><b>£40 / €48</b></h3></a>
+<a href="/brand-y-strain-seven"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-y-strain-seven.jpg" srcset="images/sm/brand-y-strain-seven-480.jpg 480w, images/sm/brand-y-strain-seven-800.jpg 800w, images/sm/brand-y-strain-seven-960.jpg 960w, images/brand-y-strain-seven.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Strain Seven pack, Brand Y" loading="lazy"></div><h3 class="cap"><span>Brand Y Strain Seven</span><b>£40 / €48</b></h3></a>
+<a href="/smile-f2"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/smile-f2.jpg" srcset="images/sm/smile-f2-480.jpg 480w, images/sm/smile-f2-800.jpg 800w, images/sm/smile-f2-960.jpg 960w, images/smile-f2.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Smile F2 pack" loading="lazy"></div><h3 class="cap"><span>Red Star Smile F2</span><b>£40 / €48</b></h3></a>
+<a href="/sos"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/sos.jpg" srcset="images/sm/sos-480.jpg 480w, images/sm/sos-800.jpg 800w, images/sm/sos-960.jpg 960w, images/sos.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="S.O.S pack" loading="lazy"></div><h3 class="cap"><span>Red Star S.O.S</span><b>£40 / €48</b></h3></a>
+<a href="/sunshine-bx1"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/sunshine-bx1.jpg" srcset="images/sm/sunshine-bx1-480.jpg 480w, images/sm/sunshine-bx1-800.jpg 800w, images/sm/sunshine-bx1-960.jpg 960w, images/sunshine-bx1.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Sunshine BX1 pack" loading="lazy"></div><h3 class="cap"><span>Red Star Sunshine BX1</span><b>£40 / €48</b></h3></a>
 </div>
 
 </main>

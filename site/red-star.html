@@ -253,7 +253,7 @@ main>h1.vh+.rowhead{margin-top:0}
 @media(hover:hover){.packs.row a:hover .cap span{color:var(--red-text)}}
 @media(max-width:1023px){.packs.row{grid-auto-columns:calc((100% - 36px) / 4)}}
 @media(max-width:600px){.packs.row{grid-auto-columns:calc((100% - 24px) / 3)}.packs.row>*{display:block;padding:0;border:0;width:auto;margin:0}.rowhead{margin-top:44px;padding:0 0 12px}.arrows{position:static;justify-content:center;gap:16px;margin-top:12px}.arr{width:40px;height:40px}}
-@media(max-width:480px){.packs.row{grid-auto-columns:100%}.packs.row .cap{font-size:15px}.packs.row .ph{width:80%;margin:0 auto}}
+@media(max-width:480px){.packs.row{grid-auto-columns:calc((100% - 12px) / 2)}.packs.row .cap{font-size:14px}}
 
 /* home: about cards, 3 in a row (1 column on phones) */
 .acards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -357,19 +357,10 @@ header .acct+.bag{margin-left:22px}
 <h1>Red Star</h1>
 <p class="bio">Placeholder. A line or two about Red Star: who they are and where they are from.</p>
 <h2 class="vh">Strains</h2>
-<div class="packs">
-<a href="/smile-f2"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/smile-f2.jpg" srcset="images/sm/smile-f2-480.jpg 480w, images/sm/smile-f2-800.jpg 800w, images/sm/smile-f2-960.jpg 960w, images/smile-f2.jpg 1200w" sizes="(max-width:600px) calc(80vw - 32px), 304px" alt="Smile F2 pack" loading="lazy"></div>
-  <div class="info"><h3>Smile F2</h3></div>
-  <p>Smile x Smile</p>
-  <p>£40 / €48</p></a>
-<a href="/sos"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/sos.jpg" srcset="images/sm/sos-480.jpg 480w, images/sm/sos-800.jpg 800w, images/sm/sos-960.jpg 960w, images/sos.jpg 1200w" sizes="(max-width:600px) calc(80vw - 32px), 304px" alt="S.O.S pack" loading="lazy"></div>
-  <div class="info"><h3>S.O.S</h3></div>
-  <p>Orange Sunshine x Smile</p>
-  <p>£40 / €48</p></a>
-<a href="/sunshine-bx1"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/sunshine-bx1.jpg" srcset="images/sm/sunshine-bx1-480.jpg 480w, images/sm/sunshine-bx1-800.jpg 800w, images/sm/sunshine-bx1-960.jpg 960w, images/sunshine-bx1.jpg 1200w" sizes="(max-width:600px) calc(80vw - 32px), 304px" alt="Sunshine BX1 pack" loading="lazy"></div>
-  <div class="info"><h3>Sunshine BX1</h3></div>
-  <p>Orange Sunshine x S.O.S</p>
-  <p>£40 / €48</p></a>
+<div class="packs grid">
+<a href="/smile-f2"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/smile-f2.jpg" srcset="images/sm/smile-f2-480.jpg 480w, images/sm/smile-f2-800.jpg 800w, images/sm/smile-f2-960.jpg 960w, images/smile-f2.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Smile F2 pack" loading="lazy"></div><h3 class="cap"><span>Smile F2</span><b>£40 / €48</b></h3></a>
+<a href="/sos"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/sos.jpg" srcset="images/sm/sos-480.jpg 480w, images/sm/sos-800.jpg 800w, images/sm/sos-960.jpg 960w, images/sos.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="S.O.S pack" loading="lazy"></div><h3 class="cap"><span>S.O.S</span><b>£40 / €48</b></h3></a>
+<a href="/sunshine-bx1"><div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/sunshine-bx1.jpg" srcset="images/sm/sunshine-bx1-480.jpg 480w, images/sm/sunshine-bx1-800.jpg 800w, images/sm/sunshine-bx1-960.jpg 960w, images/sunshine-bx1.jpg 1200w" sizes="(max-width:480px) 45vw, (max-width:600px) 30vw, (max-width:1023px) 23vw, 180px" alt="Sunshine BX1 pack" loading="lazy"></div><h3 class="cap"><span>Sunshine BX1</span><b>£40 / €48</b></h3></a>
 </div>
 
 </main>

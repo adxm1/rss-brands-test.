@@ -255,7 +255,7 @@ main>h1.vh+.rowhead{margin-top:0}
 @media(hover:hover){.packs.row a:hover .cap span{color:var(--red-text)}}
 @media(max-width:1023px){.packs.row{grid-auto-columns:calc((100% - 36px) / 4)}}
 @media(max-width:600px){.packs.row{grid-auto-columns:calc((100% - 24px) / 3)}.packs.row>*{display:block;padding:0;border:0;width:auto;margin:0}.rowhead{margin-top:44px;padding:0 0 12px}.arrows{position:static;justify-content:center;gap:16px;margin-top:12px}.arr{width:40px;height:40px}}
-@media(max-width:480px){.packs.row{grid-auto-columns:100%}.packs.row .cap{font-size:15px}.packs.row .ph{width:80%;margin:0 auto}}
+@media(max-width:480px){.packs.row{grid-auto-columns:calc((100% - 12px) / 2)}.packs.row .cap{font-size:14px}}
 
 /* home: about cards, 3 in a row (1 column on phones) */
 .acards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -356,7 +356,7 @@ header .acct+.bag{margin-left:22px}
 <main id="main">
 <nav class="crumb" aria-label="Breadcrumb"><a href="/brands">Brands</a> / <a href="/brand-x">Brand X</a> / <span aria-current="page">Strain One</span></nav>
 <div class="pdp">
-  <div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-one.jpg" alt="Strain One pack, Brand X"></div>
+  <div class="ph"><svg viewBox="-5 -5 110 110" aria-hidden="true"><polygon points="50,4 61.2,38.5 97.6,38.5 68.2,59.9 79.4,94.5 50,73.1 20.6,94.5 31.8,59.9 2.4,38.5 38.8,38.5" fill="none" stroke="#C8102E" stroke-width="5" stroke-linejoin="miter"/></svg><img src="images/brand-x-strain-one.jpg" srcset="images/sm/brand-x-strain-one-480.jpg 480w, images/sm/brand-x-strain-one-800.jpg 800w, images/sm/brand-x-strain-one-960.jpg 960w, images/brand-x-strain-one.jpg 1200w" sizes="(max-width:419px) 62vw, (max-width:600px) 260px, 360px" alt="Strain One pack, Brand X"></div>
   <div>
     <h1 class="pname">Strain One</h1>
     <p class="price">£40 / €48</p>
