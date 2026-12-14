@@ -15,7 +15,7 @@
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
     Strict-Transport-Security = "max-age=31536000"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-NXIEWpRrdCqhOKFp1vy5LIlDu3f0RiVTeMAupp4eJ60=' 'sha256-sIo45oSsCTn73S7aJ8BGqsJCU0/cZnDOhd74QTLlDlE='; style-src 'sha256-JG9qQSQy8IXb/1IIZMSKBMG8eMHhQAKPJOwlguBO7mo='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-NXIEWpRrdCqhOKFp1vy5LIlDu3f0RiVTeMAupp4eJ60=' 'sha256-piadCdnD0BI7weHOQLPblbqIpN/P/nl4PvwU0WYxW0Y='; style-src 'sha256-JG9qQSQy8IXb/1IIZMSKBMG8eMHhQAKPJOwlguBO7mo='; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
 
 # Fonts never change under the same name (rename the file if one does), so browsers can keep them for a year
 [[headers]]
