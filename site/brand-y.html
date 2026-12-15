@@ -327,7 +327,7 @@ header .acct+.bag{margin-left:22px}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<aside class="promo" aria-label="Offers"><span>Free seeds with all orders</span><span>Free postage on all orders</span></aside>
+<aside class="promo" aria-label="Offers"><span>Free seeds with all orders</span><span>Free postage over £50 / €60</span></aside>
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" tabindex="-1">
   <div class="page">
     <header class="gate-head" role="none"><span class="name"><img src="images/logo.svg" alt="Red Star Seed Supply" width="380" height="41"></span></header>
@@ -543,9 +543,9 @@ header .acct+.bag{margin-left:22px}
     'tee-pocket-navy': { name: 'Pocket Tee Navy', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'pocket-tee-navy' },
     'tee-rays': { name: 'Rays Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'rays-tee' },
     'tee-sun': { name: 'Sun Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'sun-tee' },
-    'tee-round-star': { name: 'Round Star Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'round-star-tee' },
-    'tee-cat': { name: 'Cat Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'cat-tee' },
-    'tee-banner': { name: 'Banner Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'banner-tee' },
+    'tee-supply-store': { name: 'Supply Store Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'supply-store-tee' },
+    'tee-cease-resist': { name: 'Cease & Resist Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'cease-resist-tee' },
+    'tee-apex': { name: 'Apex Genetics Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'apex-genetics-tee' },
     'tee-allover-stars': { name: 'Stars Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'stars-tee' },
     'tee-smoke-signal': { name: 'Smoke Signal Tee', gbp: 40, eur: 48, sizes: ['M', 'L', 'XL'], page: 'smoke-signal-tee' },
     'stickers': { name: 'Sticker Pack', gbp: 6, eur: 7, page: 'sticker-pack' }
@@ -666,8 +666,8 @@ header .acct+.bag{margin-left:22px}
   var order = document.querySelector('form[name="order"]');
   var emptyEl = document.querySelector('[data-empty]');
   function money(n, c) { return (c === 'GBP' ? '£' : '€') + n; }
-  /* postage: free on all orders */
-  function postage() { return 0; }
+  /* postage: free on orders of £50 / €60 or more, otherwise a flat rate at cost (UK £4, EU €15) */
+  function postage(sub, c) { return c === 'GBP' ? (sub >= 50 ? 0 : 4) : (sub >= 60 ? 0 : 15); }
   function renderBasket() {
     if (!order) return;
     var b = load(), country = order.elements.country.value;
@@ -696,7 +696,7 @@ header .acct+.bag{margin-left:22px}
     });
     var post = postage(sub, c), pl = order.querySelector('[data-post]');
     order.querySelector('[data-sub]').textContent = money(sub + post, c);
-    if (pl) pl.textContent = post ? 'Includes ' + money(post, c) + ' postage. Free postage on orders over ' + (c === 'GBP' ? '£39' : '€47') + '.' : 'Free postage.';
+    if (pl) pl.textContent = post ? 'Includes ' + money(post, c) + ' postage. Free postage on orders of ' + (c === 'GBP' ? '£50' : '€60') + ' or more.' : 'Free postage.';
     order.elements.order.value = text.join('\n') + '\nPostage ' + (post ? money(post, c) : 'free') + '\nTotal ' + money(sub + post, c) + ' (' + c + ')';
     order.elements.subtotal.value = money(sub + post, c);
     order.elements.currency.value = c;
