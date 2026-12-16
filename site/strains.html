@@ -673,12 +673,14 @@ header .acct+.bag{margin-left:22px}
   var order = document.querySelector('form[name="order"]');
   var emptyEl = document.querySelector('[data-empty]');
   function money(n, c) { return (c === 'GBP' ? '£' : '€') + n; }
-  /* postage: free on orders of £50 / €60 or more, otherwise a flat rate at cost (UK £4, EU €15) */
-  function postage(sub, c) { return c === 'GBP' ? (sub >= 50 ? 0 : 4) : (sub >= 60 ? 0 : 15); }
+  /* postage zones: UK (in pounds) £4, free on £50 or more; Europe €15, free on €60 or more; rest of the world €18 */
+  var UKZ = 'United Kingdom|Guernsey|Jersey|Isle of Man'.split('|'), EUZ = 'Austria|Belgium|Bulgaria|Croatia|Cyprus|Czech Republic|Denmark|Estonia|Finland|France|Germany|Greece|Hungary|Ireland|Italy|Latvia|Lithuania|Luxembourg|Malta|Netherlands|Poland|Portugal|Romania|Slovakia|Slovenia|Spain|Sweden|Albania|Andorra|Belarus|Bosnia and Herzegovina|Faroe Islands|Gibraltar|Iceland|Kosovo|Liechtenstein|Moldova|Monaco|Montenegro|North Macedonia|Norway|San Marino|Serbia|Switzerland|Ukraine|Vatican City'.split('|');
+  function zone(country) { return UKZ.indexOf(country) > -1 ? 'uk' : EUZ.indexOf(country) > -1 ? 'eu' : 'row'; }
+  function postage(sub, z) { return z === 'uk' ? (sub >= 50 ? 0 : 4) : z === 'eu' ? (sub >= 60 ? 0 : 15) : 18; }
   function renderBasket() {
     if (!order) return;
-    var b = load(), country = order.elements.country.value;
-    var c = country === 'United Kingdom' ? 'GBP' : 'EUR';
+    var b = load(), z = zone(order.elements.country.value);
+    var c = z === 'uk' ? 'GBP' : 'EUR';
     var list = order.querySelector('[data-lines]'), sub = 0, text = [];
     order.hidden = b.length === 0;
     var g = Object.keys(gone).map(function (k) { return gone[k]; }), note = document.querySelector('[data-gone]');
@@ -701,9 +703,9 @@ header .acct+.bag{margin-left:22px}
       list.appendChild(li);
       text.push(l.qty + ' x ' + name + ' @ ' + money(unit, c) + ' = ' + money(amt, c));
     });
-    var post = postage(sub, c), pl = order.querySelector('[data-post]');
+    var post = postage(sub, z), pl = order.querySelector('[data-post]');
     order.querySelector('[data-sub]').textContent = money(sub + post, c);
-    if (pl) pl.textContent = post ? 'Includes ' + money(post, c) + ' postage. Free postage on orders of ' + (c === 'GBP' ? '£50' : '€60') + ' or more.' : 'Free postage.';
+    if (pl) pl.textContent = post ? 'Includes ' + money(post, c) + ' postage.' + (z === 'row' ? '' : ' Free postage on orders of ' + (z === 'uk' ? '£50' : '€60') + ' or more.') : 'Free postage.';
     order.elements.order.value = text.join('\n') + '\nPostage ' + (post ? money(post, c) : 'free') + '\nTotal ' + money(sub + post, c) + ' (' + c + ')';
     order.elements.subtotal.value = money(sub + post, c);
     order.elements.currency.value = c;

@@ -366,13 +366,13 @@ header .acct+.bag{margin-left:22px}
 <p>You order by sending an order from your basket. Sending it does not commit you to buy, and you pay nothing at that point. We reply by email to confirm availability, your total and how to pay. Your order is confirmed once you have paid and we have emailed you to accept it. We may refuse or cancel any order, including orders to places where owning these seeds is prohibited. If we cancel after you have paid, you get a full refund.</p>
 
 <h2>Prices</h2>
-<p>Prices are in pounds and euros: seed packs £40 / €48, tees £40 / €48, sticker packs £6 / €7. UK orders are priced in pounds and EU orders in euros. Postage is free on orders of £50 / €60 or more. Under that, postage is £4 in the UK and €15 to the EU.</p>
+<p>Prices are in pounds and euros: seed packs £40 / €48, tees £40 / €48, sticker packs £6 / €7. UK orders are priced in pounds and all other orders in euros. Postage is £4 in the UK, €15 to Europe and €18 to the rest of the world. It is free on UK orders of £50 or more and European orders of €60 or more.</p>
 
 <h2>Shipping</h2>
-<p>We ship to the UK and these EU countries only: Austria, Belgium, Czech Republic, Denmark, France, Germany, Ireland, Luxembourg, Malta, the Netherlands, Poland, Portugal and Spain.</p>
-<p>We do not ship to the USA, or to any other country. Orders to other addresses will be cancelled and refunded.</p>
-<p>Orders go by tracked post and are dispatched within 2 working days of payment. Delivery usually takes 1–3 working days in the UK and 5–15 working days to the EU.</p>
-<p>EU orders may be held or inspected by customs. Any import duty or tax is yours to pay. We are not responsible for parcels seized by customs and do not refund them, except where the law says we must.</p>
+<p>We ship worldwide. Here the UK includes the Channel Islands and the Isle of Man, and Europe means the EU and the rest of Europe except Russia and Turkey, which count as the rest of the world.</p>
+<p>Cannabis seeds are illegal to buy, own or import in some countries. Check the law where you live before you order: keeping to it is your responsibility. We may refuse or cancel an order, with a full refund, if we think it breaks the law where it is going or we cannot deliver there.</p>
+<p>Orders go by tracked post and are dispatched within 2 working days of payment. Delivery usually takes 1–3 working days in the UK, 3–5 working days to Europe and 5–10 working days to the rest of the world.</p>
+<p>Orders outside the UK may be held or inspected by customs. Any import duty or tax is yours to pay. We are not responsible for parcels seized by customs and do not resend or refund them, except where the law says we must.</p>
 <p>If a parcel is lost in the post, we resend it or refund you. If a parcel comes back to us undelivered, we resend it for the cost of postage or refund the order less postage.</p>
 
 <h2>Cancelling and returns</h2>
@@ -693,12 +693,14 @@ header .acct+.bag{margin-left:22px}
   var order = document.querySelector('form[name="order"]');
   var emptyEl = document.querySelector('[data-empty]');
   function money(n, c) { return (c === 'GBP' ? '£' : '€') + n; }
-  /* postage: free on orders of £50 / €60 or more, otherwise a flat rate at cost (UK £4, EU €15) */
-  function postage(sub, c) { return c === 'GBP' ? (sub >= 50 ? 0 : 4) : (sub >= 60 ? 0 : 15); }
+  /* postage zones: UK (in pounds) £4, free on £50 or more; Europe €15, free on €60 or more; rest of the world €18 */
+  var UKZ = 'United Kingdom|Guernsey|Jersey|Isle of Man'.split('|'), EUZ = 'Austria|Belgium|Bulgaria|Croatia|Cyprus|Czech Republic|Denmark|Estonia|Finland|France|Germany|Greece|Hungary|Ireland|Italy|Latvia|Lithuania|Luxembourg|Malta|Netherlands|Poland|Portugal|Romania|Slovakia|Slovenia|Spain|Sweden|Albania|Andorra|Belarus|Bosnia and Herzegovina|Faroe Islands|Gibraltar|Iceland|Kosovo|Liechtenstein|Moldova|Monaco|Montenegro|North Macedonia|Norway|San Marino|Serbia|Switzerland|Ukraine|Vatican City'.split('|');
+  function zone(country) { return UKZ.indexOf(country) > -1 ? 'uk' : EUZ.indexOf(country) > -1 ? 'eu' : 'row'; }
+  function postage(sub, z) { return z === 'uk' ? (sub >= 50 ? 0 : 4) : z === 'eu' ? (sub >= 60 ? 0 : 15) : 18; }
   function renderBasket() {
     if (!order) return;
-    var b = load(), country = order.elements.country.value;
-    var c = country === 'United Kingdom' ? 'GBP' : 'EUR';
+    var b = load(), z = zone(order.elements.country.value);
+    var c = z === 'uk' ? 'GBP' : 'EUR';
     var list = order.querySelector('[data-lines]'), sub = 0, text = [];
     order.hidden = b.length === 0;
     var g = Object.keys(gone).map(function (k) { return gone[k]; }), note = document.querySelector('[data-gone]');
@@ -721,9 +723,9 @@ header .acct+.bag{margin-left:22px}
       list.appendChild(li);
       text.push(l.qty + ' x ' + name + ' @ ' + money(unit, c) + ' = ' + money(amt, c));
     });
-    var post = postage(sub, c), pl = order.querySelector('[data-post]');
+    var post = postage(sub, z), pl = order.querySelector('[data-post]');
     order.querySelector('[data-sub]').textContent = money(sub + post, c);
-    if (pl) pl.textContent = post ? 'Includes ' + money(post, c) + ' postage. Free postage on orders of ' + (c === 'GBP' ? '£50' : '€60') + ' or more.' : 'Free postage.';
+    if (pl) pl.textContent = post ? 'Includes ' + money(post, c) + ' postage.' + (z === 'row' ? '' : ' Free postage on orders of ' + (z === 'uk' ? '£50' : '€60') + ' or more.') : 'Free postage.';
     order.elements.order.value = text.join('\n') + '\nPostage ' + (post ? money(post, c) : 'free') + '\nTotal ' + money(sub + post, c) + ' (' + c + ')';
     order.elements.subtotal.value = money(sub + post, c);
     order.elements.currency.value = c;
